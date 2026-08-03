@@ -1,20 +1,11 @@
 #pragma once
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Compile-time dimension limits
-//
-// These drive BRAM allocation and loop-unroll budgets at synthesis time.
-// Increase MAX_IMG_* for larger scenes; increase MAX_TMPL_* for larger
-// templates (each doubling roughly doubles DSP/BRAM usage for the kernel).
-// ─────────────────────────────────────────────────────────────────────────────
-static constexpr int MAX_IMG_ROWS  = 1080;
-static constexpr int MAX_IMG_COLS  = 1920;
-static constexpr int MAX_TMPL_ROWS = 32;
-static constexpr int MAX_TMPL_COLS = 32;
-static constexpr int MAX_TMPL_SIZE = MAX_TMPL_ROWS * MAX_TMPL_COLS;  // 1024
+static constexpr int MAX_IMG_ROWS  = 512;
+static constexpr int MAX_IMG_COLS  = 512;
+static constexpr int MAX_TMPL_ROWS = 512;
+static constexpr int MAX_TMPL_COLS = 512;
+static constexpr int MAX_TMPL_SIZE = MAX_TMPL_ROWS * MAX_TMPL_COLS; 
 
-// float maps to the IEEE-754 32-bit floating-point IP core in Xilinx fabric.
-// Swap for ap_fixed<W,I> from <ap_fixed.h> if fixed-point is preferred.
 using pixel_t = float;
 
 // ─────────────────────────────────────────────────────────────────────────────
