@@ -40,9 +40,10 @@ set_part {xc7z020clg400-1}
 create_clock -period 10 -name default    ;# 100 MHz
 
 # ── C simulation ──────────────────────────────────────────────────────────────
-# Runs the testbench with the built-in test images.
-# Pass custom images with -argv "path/to/scene.pgm path/to/template.pgm"
-csim_design
+# Run gen_test_data.py first to populate tb/benchmarks/ with .bmp test cases.
+# The path is relative to the Vitis HLS solution working directory; adjust if
+# your benchmarks live elsewhere.
+csim_design -argv "tb/benchmarks"
 
 # ── HLS synthesis ─────────────────────────────────────────────────────────────
 csynth_design

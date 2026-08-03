@@ -10,15 +10,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)          # -std=c++20, not -std=gnu++20
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # ── Dependencies ────────────────────────────────────────────────────────────────
-include(FetchContent)
 
-FetchContent_Declare(
-    stb
-    GIT_REPOSITORY https://github.com/nothings/stb.git
-    GIT_TAG        master
-    GIT_SHALLOW    TRUE
-)
-FetchContent_MakeAvailable(stb)
 
 # ── Default build type ────────────────────────────────────────────────────────
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
@@ -32,7 +24,7 @@ add_executable(ncc_matcher
     src/ncc.cpp
 )
 
-target_include_directories(ncc_matcher PRIVATE includes ${stb_SOURCE_DIR})
+target_include_directories(ncc_matcher PRIVATE includes)
 
 target_compile_options(ncc_matcher PRIVATE
     # GCC / Clang / AppleClang

@@ -11,15 +11,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # ── Dependencies ────────────────────────────────────────────────────────────────
-include(FetchContent)
 
-FetchContent_Declare(
-    stb
-    GIT_REPOSITORY https://github.com/nothings/stb.git
-    GIT_TAG        master
-    GIT_SHALLOW    TRUE
-)
-FetchContent_MakeAvailable(stb)
 
 # ── Default build type ────────────────────────────────────────────────────────
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
@@ -38,9 +30,8 @@ add_executable(ncc_sim
 )
 
 target_include_directories(ncc_sim PRIVATE
-    includes             # image.hpp, ncc.hpp
+    includes             # image.hpp, ncc.hpp, stb_image.h
     hls                  # ncc_kernel.hpp
-    ${stb_SOURCE_DIR}    # stb_image.h
 )
 
 target_compile_options(ncc_sim PRIVATE
