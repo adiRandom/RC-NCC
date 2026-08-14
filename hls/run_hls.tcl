@@ -18,13 +18,15 @@ foreach arg $argv {
 open_project -reset "${project_name}"
 set_top ncc_kernel
 
-add_files src/ncc_kernel.cpp
+add_files -cflags "-Iincludes" src/ncc_kernel.cpp
 add_files includes/ncc_kernel.hpp
 
-add_files -tb tb/ncc_kernel.cpp
+add_files -tb -cflags "-Iincludes" tb/ncc_tb.cpp
 add_files -tb includes/image.hpp
 add_files -tb includes/stb_image.h
-add_files -tb src/image.cpp
+add_files -tb includes/ncc.h
+add_files -tb includes/ncc_kernel.h
+add_files -tb -cflags "-Iincludes" src/image.cpp
 
 open_solution -reset "${solution_name}"
 set_part ${part_name}
@@ -36,10 +38,12 @@ if { $stage eq "csim" } {
   csynth_design
 } elseif { $stage eq "export" } {
   csynth_design
+  config_export -version 1.0.0
   export_design -format ip_catalog -output build/export
 } elseif { $stage eq "all" } {
   csim_design
   csynth_design
+  config_export -version 1.0.0
   export_design -format ip_catalog -output build/export
 } else {
   puts "ERROR: Unknown stage '${stage}'. Use one of: csim, csynth, export, all"

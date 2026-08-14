@@ -83,9 +83,9 @@ void ncc_kernel(
     int   bx = 0, by = 0;
 
     search_y: for (int y = 0; y < searchH; ++y) {
-#pragma HLS LOOP_TRIPCOUNT min=1 max=MAX_IMG_ROWS avg=540
+#pragma HLS LOOP_TRIPCOUNT min=1 max=MAX_IMG_ROWS avg=256
         search_x: for (int x = 0; x < searchW; ++x) {
-#pragma HLS LOOP_TRIPCOUNT min=1 max=MAX_IMG_COLS avg=960
+#pragma HLS LOOP_TRIPCOUNT min=1 max=MAX_IMG_COLS avg=256
 
             // ── 3a. Patch mean ────────────────────────────────────────────────
             // Two separate passes keep the data-path simple and let the tool
