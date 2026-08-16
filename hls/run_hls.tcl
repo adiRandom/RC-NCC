@@ -24,8 +24,8 @@ add_files includes/ncc_kernel.hpp
 add_files -tb -cflags "-Iincludes" tb/ncc_tb.cpp
 add_files -tb includes/image.hpp
 add_files -tb includes/stb_image.h
-add_files -tb includes/ncc.h
-add_files -tb includes/ncc_kernel.h
+add_files -tb includes/ncc.hpp
+add_files -tb includes/ncc_kernel.hpp
 add_files -tb -cflags "-Iincludes" src/image.cpp
 
 open_solution -reset "${solution_name}"

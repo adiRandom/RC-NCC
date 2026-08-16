@@ -32,11 +32,29 @@ apply_bd_automation -rule xilinx.com:bd_rule:processing_system7 \
   -config { make_external "FIXED_IO, DDR" apply_board_preset "1" Master "Disable" Slave "Disable" } \
   [get_bd_cells processing_system7_0]
 
-create_bd_cell -type ip -vlnv xilinx.com:hls:affine_accel:1.0 affine_accel_0
+create_bd_cell -type ip -vlnv xilinx.com:hls:ncc_kernel:1.0 ncc_kernel_0
 
+# Enable PS7 HP0/HP1 slave ports for the two AXI master interfaces of the kernel
+set_property -dict [list \
+  CONFIG.PCW_USE_S_AXI_HP0 {1} \
+  CONFIG.PCW_USE_S_AXI_HP1 {1} \
+] [get_bd_cells processing_system7_0]
+
+# GP0 master → s_axi_ctrl (control/status registers)
+# bundle=ctrl in HLS generates the AXI4-Lite port as "s_axi_ctrl"
 apply_bd_automation -rule xilinx.com:bd_rule:axi4 \
   -config { Clk "Auto" Master "/processing_system7_0/M_AXI_GP0" } \
-  [get_bd_intf_pins affine_accel_0/s_axi_control]
+  [get_bd_intf_pins ncc_kernel_0/s_axi_ctrl]
+
+# m_axi_gmem0 (image DMA) → HP0
+apply_bd_automation -rule xilinx.com:bd_rule:axi4 \
+  -config { Clk "Auto" Master "/ncc_kernel_0/m_axi_gmem0" } \
+  [get_bd_intf_pins processing_system7_0/S_AXI_HP0]
+
+# m_axi_gmem1 (template DMA) → HP1
+apply_bd_automation -rule xilinx.com:bd_rule:axi4 \
+  -config { Clk "Auto" Master "/ncc_kernel_0/m_axi_gmem1" } \
+  [get_bd_intf_pins processing_system7_0/S_AXI_HP1]
 
 validate_bd_design
 save_bd_design
