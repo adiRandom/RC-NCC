@@ -26,7 +26,7 @@ LAB_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 PROJECT_NAME="${PROJECT_NAME:-lab01_overlay}"
 BIT_FILE="${LAB_DIR}/overlay/${PROJECT_NAME}.bit"
 HWH_FILE="${LAB_DIR}/overlay/${PROJECT_NAME}.hwh"
-NOTEBOOK_SCRIPT="${LAB_DIR}/notebook/lab01_bringup.py"
+NOTEBOOK_SCRIPT="${LAB_DIR}/notebook/ncc_pynq.py"
 
 if [[ ! -f "${BIT_FILE}" || ! -f "${HWH_FILE}" ]]; then
   echo "Error: overlay files are missing in ${LAB_DIR}/overlay"

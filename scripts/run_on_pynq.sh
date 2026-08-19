@@ -12,7 +12,7 @@ fi
 
 HOST="$1"
 REMOTE_DIR="${2:-/home/xilinx/jupyter_notebooks/lab01_bringup}"
-PY_SCRIPT="${3:-lab01_bringup.py}"
+PY_SCRIPT="${3:-ncc_pynq.py}"
 
 if [[ "${HOST}" == *"@"* ]]; then
   echo "Error: pass only IP/DNS host. User is fixed to 'xilinx'."
