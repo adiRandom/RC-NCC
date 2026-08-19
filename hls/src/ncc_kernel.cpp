@@ -79,7 +79,7 @@ void ncc_kernel(
     const int searchH = img_rows - tmpl_rows + 1;
     const int searchW = img_cols - tmpl_cols + 1;
 
-    float best_s = -2.0f;   // NCC ∈ [−1, 1]; −2 is safely below any valid score
+    float best_s = -2.0f;
     int   bx = 0, by = 0;
 
     search_y: for (int y = 0; y < searchH; ++y) {
@@ -101,7 +101,7 @@ void ncc_kernel(
             }
             pmean *= invN;
 
-            // ── 3b. NCC numerator  Σ(f−f̄)(t−t̄)  and patch variance Σ(f−f̄)² ──
+            // ── 3b. NCC numerator  ──
             float numerator = 0.0f;
             float pSSD      = 0.0f;
             ncc_y: for (int ty = 0; ty < MAX_TMPL_ROWS; ++ty) {

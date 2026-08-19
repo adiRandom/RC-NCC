@@ -44,10 +44,10 @@ ADDR_BEST_Y      = 0x48
 ADDR_BEST_SCORE  = 0x50
 
 # ── Kernel dimension limits (must match ncc_kernel.hpp) ───────────────────────
-MAX_IMG_ROWS  = 512
-MAX_IMG_COLS  = 512
-MAX_TMPL_ROWS = 512
-MAX_TMPL_COLS = 32
+MAX_IMG_ROWS  = 256
+MAX_IMG_COLS  = 256
+MAX_TMPL_ROWS = 64
+MAX_TMPL_COLS = 64
 
 # NCC score tolerance for HLS-vs-SW comparison (matches SCORE_TOL in ncc_tb.cpp)
 SCORE_TOL = 1e-4

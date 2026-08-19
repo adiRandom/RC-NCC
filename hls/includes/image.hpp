@@ -3,7 +3,6 @@
 #include <string>
 #include <vector>
 
-/// Single-channel (grayscale) floating-point image. Pixel values are in [0, 1].
 struct Image {
     std::vector<float> data;
     int width{0};

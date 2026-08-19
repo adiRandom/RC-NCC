@@ -4,7 +4,6 @@
 
 #include "image.hpp"
 
-// Best-match result returned by computeNCC().
 struct NCCResult {
     int   x{0};
     int   y{0};
